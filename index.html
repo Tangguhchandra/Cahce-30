@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun, Ibu</title>
+    <!-- Tailwind CSS v4 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Google Fonts: Cormorant Garamond & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti Library untuk Efek Kembang Api -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0d0d0c;
+        }
+        .font-luxury {
+            font-family: 'Cormorant Garamond', serif;
+        }
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .smooth-transition {
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        /* Animasi kata doa melayang */
+        @keyframes floatWish {
+            0% { transform: translateY(20px) scale(0.8); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-120px) scale(1.1); opacity: 0; }
+        }
+        .floating-wish {
+            animation: floatWish 2.5s ease-out forwards;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 overflow-hidden relative selection:bg-amber-200">
+
+    <!-- BACKGROUND LIGHT FLARE -->
+    <div class="absolute w-[300px] h-[300px] md:w-[500px] md:h-[500px] bg-amber-500/10 rounded-full blur-[120px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="w-full max-w-md perspective-1000 z-10 relative">
+        
+        <!-- CONTAINER UNTUK DOA MELAYANG -->
+        <div id="wish-container" class="absolute inset-0 pointer-events-none z-50 overflow-visible"></div>
+
+        <!-- STEP 1: THE LUXURY FOLIO BOX -->
+        <div id="interactive-box" onclick="bukaKejutan()" class="w-full aspect-[4/3] bg-gradient-to-br from-stone-900 to-stone-950 rounded-2xl shadow-[0_25px_50px_-12px_rgba(0,0,0,0.8)] border border-stone-800 flex flex-col items-center justify-center p-6 cursor-pointer smooth-transition transform hover:scale-[1.02] active:scale-[0.98]">
+            
+            <div id="ribbon-v" class="absolute top-0 bottom-0 w-8 bg-gradient-to-r from-amber-500 via-amber-300 to-amber-600 shadow-md smooth-transition"></div>
+            <div id="ribbon-h" class="absolute left-0 right-0 h-8 bg-gradient-to-b from-amber-500 via-amber-300 to-amber-600 shadow-md smooth-transition"></div>
+            
+            <div id="wax-seal" class="w-16 h-16 rounded-full bg-stone-900 border-2 border-amber-400 flex items-center justify-center shadow-xl z-10 smooth-transition">
+                <span class="text-amber-200 text-xs tracking-widest font-semibold">TAP</span>
+            </div>
+            
+            <p id="box-hint" class="text-[10px] tracking-[0.3em] text-stone-400 uppercase mt-6 z-10 smooth-transition font-medium">Sentuh untuk membuka</p>
+        </div>
+
+        <!-- STEP 2: THE ELEGANT LETTER -->
+        <div id="main-letter" class="hidden w-full bg-[#fdfdfb] rounded-3xl p-5 md:p-8 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.9)] border border-stone-200 smooth-transition transform scale-75 opacity-0 translate-y-12">
+            
+            <!-- HEADER SURAT -->
+            <div class="text-center mb-5">
+                <span class="text-[10px] tracking-[0.3em] text-stone-400 uppercase font-medium block mb-1">Milestone Perayaan</span>
+                <h1 class="font-luxury text-3xl md:text-4xl text-stone-900 font-medium italic">Selamat Ulang Tahun, Ibu</h1>
+                <div class="h-[1px] w-12 bg-amber-500/50 mx-auto mt-3"></div>
+            </div>
+
+            <!-- INTERAKSI BARU: POLAROID PHOTO STACK -->
+            <div class="w-full flex justify-center mb-6 h-40 relative mt-4">
+                <p class="absolute -top-5 text-[9px] text-stone-400 tracking-wider uppercase animate-pulse">Ketuk foto untuk melihat yang lain 👆</p>
+                
+           
+                
+                <!-- Foto 2 (Tengah) -->
+                <div onclick="rotatePhotos()" class="photo-card absolute w-36 h-36 bg-white p-1.5 shadow-md border border-stone-200 rounded transform -rotate-2 transition-all duration-500 cursor-pointer z-20">
+                    <img src="2.jpeg" alt="Foto 2" class="w-full h-28 object-cover rounded-sm">
+                    <div class="text-center text-[10px] font-luxury italic text-stone-500 mt-1">Senyum Terbaik Ibu</div>
+                </div>
+                
+                <!-- Foto 1 (Paling Atas) -->
+                <div onclick="rotatePhotos()" class="photo-card absolute w-36 h-36 bg-white p-1.5 shadow-md border border-stone-200 rounded transform -rotate-6 transition-all duration-500 cursor-pointer z-30">
+                    <!-- TIPS: Ganti dengan foto Ibu lo -->
+                    <img src="1.jpeg" alt="Foto 1" class="w-full h-28 object-cover rounded-sm">
+                    <div class="text-center text-[10px] font-luxury italic text-stone-500 mt-1">Ibu Tercinta</div>
+                </div>
+            </div>
+
+            <!-- ISI SURAT -->
+            <div class="text-stone-700 text-xs md:text-sm leading-relaxed space-y-3 font-light text-justify px-2 max-h-[180px] overflow-y-auto border-b border-stone-100 pb-3">
+                <p>
+                    Selamat bertambah usia, Ibu. Di hari yang penuh syukur ini, saya ingin mengucapkan terima kasih atas segala kebaikan, kesabaran, dan dukungan yang tidak pernah putus Ibu berikan selama ini.
+                </p>
+                <p>
+                    Terima kasih telah menjadi sosok yang selalu menenangkan dan menjadi teladan terbaik. Tidak ada kata yang cukup untuk membalas semua ketulusan yang telah Ibu limpahkan.
+                </p>
+                <p>
+                    Semoga di lembaran usia yang baru ini, Ibu senantiasa diberikan kesehatan yang prima, ketenangan hati, umur yang berkah, serta selalu berada dalam lindungan-Nya. Selamat merayakan hari bahagia ini, Bu.
+                </p>
+            </div>
+
+            <!-- FOOTER SURAT -->
+            <div class="mt-4 pt-2 flex justify-between items-center px-2">
+                <div>
+                    <span class="text-[9px] text-stone-400 block uppercase tracking-wider">Hormat & Cinta,</span>
+                    <span class="font-luxury text-base text-stone-900 italic font-medium block mt-0.5">Keluarga</span>
+                </div>
+                <!-- INTERAKSI BARU: TOMBOL MERIAH + UNTAIAN DOA -->
+                <button onclick="selebrasiMeriah(event)" class="text-xs bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-medium tracking-wide px-4 py-2 rounded-full transition duration-200 cursor-pointer shadow-sm active:scale-95">
+                    Kirim Doa ✨
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Array Doa yang akan melayang (Bahasanya sopan & bernilai tinggi)
+        const daftarDoa = ["Kesehatan 🤲", "Kebahagiaan 🌸", "Ketenangan 🤍", "Keberkahan ✨", "Kedamaian 💫", "Panjang Umur 🌟"];
+
+        function bukaKejutan() {
+            const box = document.getElementById('interactive-box');
+            const seal = document.getElementById('wax-seal');
+            const ribbonV = document.getElementById('ribbon-v');
+            const ribbonH = document.getElementById('ribbon-h');
+            const hint = document.getElementById('box-hint');
+            const letter = document.getElementById('main-letter');
+
+            seal.style.transform = 'scale(0) rotate(180deg)';
+            seal.style.opacity = '0';
+            ribbonV.style.transform = 'scaleY(0)';
+            ribbonH.style.transform = 'scaleX(0)';
+            hint.style.opacity = '0';
+            
+            setTimeout(() => {
+                box.style.transform = 'scale(0.8) rotateX(90deg)';
+                box.style.opacity = '0';
+                
+                setTimeout(() => {
+                    box.classList.add('hidden');
+                    letter.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        letter.classList.remove('scale-75', 'opacity-0', 'translate-y-12');
+                        letter.classList.add('scale-100', 'opacity-100', 'translate-y-0');
+                        
+                        // Kembang api otomatis saat terbuka awal
+                        ledakanKembangApi();
+                    }, 50);
+                }, 400);
+            }, 500);
+        }
+
+        // --- INTERAKSI FOTO STACK ---
+        function rotatePhotos() {
+            const cards = document.querySelectorAll('.photo-card');
+            if (cards.length === 0) return;
+
+            // Cari kartu yang berada di z-index tertinggi (paling atas)
+            let topCard = null;
+            let maxZ = -1;
+            cards.forEach(card => {
+                let z = parseInt(window.getComputedStyle(card).zIndex);
+                if (z > maxZ) {
+                    maxZ = z;
+                    topCard = card;
+                }
+            });
+
+            if (topCard) {
+                // Efek slide out ke kanan bawah
+                topCard.style.transform = 'translateX(150px) translateY(50px) rotate(20deg)';
+                topCard.style.opacity = '0';
+
+                setTimeout(() => {
+                    // Turunkan z-index kartu teratas ke paling bawah
+                    cards.forEach(card => {
+                        let z = parseInt(card.style.zIndex || window.getComputedStyle(card).zIndex);
+                        if (card === topCard) {
+                            card.style.zIndex = '10';
+                        } else {
+                            card.style.zIndex = (z + 10).toString();
+                        }
+                    });
+
+                    // Kembalikan ke posisi tumpukan dengan rotasi acak tipis biar organik
+                    const randomRotate = Math.floor(Math.random() * 12) - 6;
+                    topCard.style.transform = `translateX(0) translateY(0) rotate(${randomRotate}deg)`;
+                    topCard.style.opacity = '1';
+                }, 400);
+            }
+        }
+
+        // --- INTERAKSI TOMBOL SELEBRASI & DOA MELAYANG ---
+        function selebrasiMeriah(event) {
+            ledakanKembangApi();
+            
+            const container = document.getElementById('wish-container');
+            
+            // Spawn 4-5 teks doa secara acak dari area tombol
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => {
+                    const wish = document.createElement('div');
+                    wish.classList.add('absolute', 'floating-wish', 'text-xs', 'md:text-sm', 'font-medium', 'text-amber-500', 'bg-white', 'px-3', 'py-1', 'rounded-full', 'shadow-md', 'border', 'border-amber-100', 'whitespace-nowrap');
+                    
+                    // Pilih teks doa secara acak
+                    wish.innerText = daftarDoa[Math.floor(Math.random() * daftarDoa.length)];
+                    
+                    // Atur posisi acak di sekitar tombol
+                    const randomX = Math.floor(Math.random() * 120) - 60; // Geser kiri kanan
+                    const randomY = Math.floor(Math.random() * 40) - 20;
+                    wish.style.left = `calc(80% + ${randomX}px)`; 
+                    wish.style.top = `calc(90% + ${randomY}px)`;
+                    
+                    container.appendChild(wish);
+                    
+                    // Hancurkan element setelah animasi beres agar memori bersih
+                    setTimeout(() => { wish.remove(); }, 2500);
+                }, i * 150);
+            }
+        }
+
+        // Efek Kembang Api Mewah
+        function ledakanKembangApi() {
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 25, spread: 360, ticks: 50, zIndex: 100 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 40 * (timeLeft / duration);
+                
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+                    colors: ['#f59e0b', '#fbbf24', '#fffbeb', '#d97706']
+                }));
+                confetti(Object.assign({}, defaults, { 
+                    particleCount, 
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+                    colors: ['#f59e0b', '#fbbf24', '#fffbeb', '#d97706']
+                }));
+            }, 250);
+        }
+
+        
+    </script>
+</body>
+</html>
